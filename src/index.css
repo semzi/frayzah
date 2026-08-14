@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy-50: #fdf2f4;
+  --color-burgundy-100: #fce4e8;
+  --color-burgundy-200: #f9ccd5;
+  --color-burgundy-300: #f4a3b4;
+  --color-burgundy-400: #ec6f90;
+  --color-burgundy-500: #df436d;
+  --color-burgundy-600: #cb2457;
+  --color-burgundy-700: #ab1947;
+  --color-burgundy-800: #8b183c;
+  --color-burgundy-900: #6b1630;
+  --color-burgundy-950: #44081a;
+
+  --color-brand-burgundy: #6b1630;
+  --color-brand-dark: #1a1a1a;
+  --color-brand-light: #f8f8f8;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Inter', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-brand-dark);
+  letter-spacing: -0.025em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.04em;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

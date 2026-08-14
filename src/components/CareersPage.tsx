@@ -1,0 +1,209 @@
+import { motion, useInView } from 'framer-motion'
+import { useRef } from 'react'
+import { Link } from 'react-router-dom'
+
+const perks = [
+  {
+    title: 'Professional Growth',
+    description: 'Access industry-leading training, AACE certification preparation, and mentorship programs.',
+    icon: (
+      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Global Impact',
+    description: 'Contribute to major energy infrastructure projects that shape the industry landscape.',
+    icon: (
+      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Collaborative Culture',
+    description: 'Work alongside multidisciplinary experts in an environment that values teamwork and innovation.',
+    icon: (
+      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Competitive Benefits',
+    description: 'Enjoy comprehensive compensation packages, flexible work arrangements, and wellness programs.',
+    icon: (
+      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+      </svg>
+    ),
+  },
+]
+
+const openRoles = [
+  {
+    title: 'Senior Cost Engineer',
+    location: 'Lagos, Nigeria',
+    type: 'Full-time',
+  },
+  {
+    title: 'Planning & Scheduling Engineer',
+    location: 'Lagos, Nigeria',
+    type: 'Full-time',
+  },
+  {
+    title: 'Procurement Officer',
+    location: 'Lagos, Nigeria',
+    type: 'Full-time',
+  },
+  {
+    title: 'HSE Advisor',
+    location: 'Lagos, Nigeria',
+    type: 'Full-time',
+  },
+  {
+    title: 'Junior Estimator',
+    location: 'Lagos, Nigeria',
+    type: 'Full-time',
+  },
+]
+
+export default function CareersPage() {
+  const headerRef = useRef(null)
+  const isHeaderInView = useInView(headerRef, { once: true, margin: '-100px' })
+
+  return (
+    <section className="bg-white">
+      {/* Page Header */}
+      <div ref={headerRef} className="pt-40 pb-24 md:pt-48 md:pb-32 bg-brand-light">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={isHeaderInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.6 }}
+            className="text-brand-burgundy text-sm tracking-[0.3em] uppercase mb-6 font-sans font-medium"
+          >
+            Careers
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-serif text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-tight mb-8 max-w-4xl"
+          >
+            Build Your Future With Us
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-2xl"
+          >
+            Join a team of multidisciplinary experts shaping the future of energy. We provide the platform, mentorship, and opportunities for you to grow and make a meaningful impact.
+          </motion.p>
+        </div>
+      </div>
+
+      {/* Why Work With Us */}
+      <div className="py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-brand-burgundy text-sm tracking-[0.3em] uppercase mb-4 font-sans font-medium"
+          >
+            Why Work With Us
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-serif text-4xl md:text-5xl font-medium tracking-tight mb-16"
+          >
+            A Culture Built For Growth
+          </motion.h2>
+
+          <div className="grid sm:grid-cols-2 gap-6">
+            {perks.map((perk, i) => (
+              <motion.div
+                key={perk.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="p-8 md:p-10 bg-brand-light hover:bg-brand-burgundy hover:text-white group transition-all duration-500 rounded-3xl"
+              >
+                <div className="w-12 h-12 flex items-center justify-center bg-brand-burgundy/10 text-brand-burgundy mb-6 group-hover:bg-white/20 group-hover:text-white transition-all duration-500 rounded-full">
+                  {perk.icon}
+                </div>
+                <h3 className="font-serif text-2xl font-medium mb-3">{perk.title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed group-hover:text-white/70 transition-colors duration-500">
+                  {perk.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Open Roles */}
+      <div className="py-24 md:py-32 bg-brand-light">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-brand-burgundy text-sm tracking-[0.3em] uppercase mb-4 font-sans font-medium"
+          >
+            Open Positions
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-serif text-4xl md:text-5xl font-medium tracking-tight mb-16"
+          >
+            Current Openings
+          </motion.h2>
+
+          <div>
+            {openRoles.map((role, i) => (
+              <motion.div
+                key={role.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                className="group border-t border-gray-200 last:border-b py-8 md:py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+              >
+                <div>
+                  <h3 className="font-serif text-2xl md:text-3xl font-medium tracking-tight mb-2 group-hover:text-brand-burgundy transition-colors duration-300">
+                    {role.title}
+                  </h3>
+                  <p className="text-gray-500 text-sm">
+                    {role.type} &bull; {role.location}
+                  </p>
+                </div>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 self-start sm:self-auto text-sm font-medium text-brand-burgundy group-hover:gap-4 transition-all duration-300"
+                >
+                  Apply Now
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
