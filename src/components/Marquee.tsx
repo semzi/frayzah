@@ -23,7 +23,7 @@ export default function Marquee() {
       >
         {repeated.map((item, i) => (
           <span key={i} className="flex items-center">
-            <span className="font-serif text-xl md:text-2xl text-white/80 px-6 md:px-10 font-medium tracking-wide">
+            <span className="font-serif text-xl md:text-2xl text-white/80 px-6 md:px-10 font-medium tracking-wider uppercase">
               {item}
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-brand-burgundy flex-shrink-0" />

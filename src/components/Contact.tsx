@@ -1,6 +1,16 @@
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { useRef, useState } from 'react'
 import Select from './Select'
+import { sendEmail } from '../lib/sendEmail'
+
+const subjectLabels: Record<string, string> = {
+  general: 'General Inquiry',
+  engineering: 'Engineering Services',
+  procurement: 'Procurement Services',
+  construction: 'Construction Management',
+  project: 'Project & Cost Management',
+  careers: 'Careers',
+}
 
 export default function Contact() {
   const ref = useRef(null)
@@ -13,13 +23,67 @@ export default function Contact() {
     subject: '',
     message: '',
   })
+  const [sending, setSending] = useState(false)
+  const [dialog, setDialog] = useState<{ open: boolean; success: boolean; message: string }>({
+    open: false,
+    success: false,
+    message: '',
+  })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    const { firstName, lastName, email, phone, subject, message } = formData
+    const subjectLabel = subjectLabels[subject] || 'General Inquiry'
+
+    if (!email) {
+      setDialog({ open: true, success: false, message: 'Please provide your email address so we can confirm receipt.' })
+      return
+    }
+
+    setSending(true)
+    try {
+      await sendEmail({
+        to: 'enquiries@frayzah.com',
+        subject: `New website enquiry — ${subjectLabel}`,
+        content: `
+          <h2>New Website Enquiry</h2>
+          <p><strong>Name:</strong> ${firstName} ${lastName}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
+          <p><strong>Subject:</strong> ${subjectLabel}</p>
+          <p><strong>Message:</strong></p>
+          <p>${message}</p>
+        `,
+      })
+
+      await sendEmail({
+        to: email,
+        subject: `We received your message — Frayzah Services`,
+        content: `
+          <h2>Thank you for contacting Frayzah Services</h2>
+          <p>Dear ${firstName},</p>
+          <p>We have received your message and our team will get back to you as soon as possible.</p>
+          <p>In the meantime, you can also reach us through the following channels:</p>
+          <ul>
+            <li>Nigeria: <a href="tel:+2348179070835">+234 817 907 0835</a></li>
+            <li>United Kingdom: <a href="tel:+447448573216">+44 7448 573 216</a></li>
+            <li>Email: <a href="mailto:enquiries@frayzah.com">enquiries@frayzah.com</a></li>
+          </ul>
+          <p>Best regards,<br/>The Frayzah Services Team</p>
+        `,
+      })
+
+      setFormData({ firstName: '', lastName: '', email: '', phone: '', subject: '', message: '' })
+      setDialog({ open: true, success: true, message: 'Your message has been sent. A confirmation email is on its way to you.' })
+    } catch {
+      setDialog({ open: true, success: false, message: 'We could not send your message right now. Please try again or reach us at enquiries@frayzah.com.' })
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -132,9 +196,10 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-3 bg-brand-burgundy text-white pl-7 pr-2 py-2 text-sm font-medium tracking-tight hover:bg-brand-burgundy/90 transition-colors duration-300 rounded-full"
+                disabled={sending}
+                className="inline-flex items-center gap-3 bg-brand-burgundy text-white pl-7 pr-2 py-2 text-sm font-medium tracking-tight hover:bg-brand-burgundy/90 transition-colors duration-300 rounded-full disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send Message
+                {sending ? 'Sending...' : 'Send Message'}
                 <span className="w-9 h-9 flex items-center justify-center bg-white/20 rounded-full">
                   <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -158,27 +223,45 @@ export default function Contact() {
               <div className="space-y-6">
                 <div>
                   <p className="text-white/50 text-xs tracking-[0.2em] uppercase mb-2">Telephone</p>
-                  <a href="tel:+234" className="text-lg font-light hover:text-white/80 transition-colors">
-                    +234 (0) XXX XXX XXXX
-                  </a>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <img src="https://flagcdn.com/w20/ng.png" alt="Nigeria" width="20" className="rounded-sm" />
+                      <a href="tel:+2348179070835" className="text-lg font-light hover:text-white/80 transition-colors">
+                        +234 817 907 0835
+                      </a>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <img src="https://flagcdn.com/w20/gb.png" alt="United Kingdom" width="20" className="rounded-sm" />
+                      <a href="tel:+447448573216" className="text-lg font-light hover:text-white/80 transition-colors">
+                        +44 7448 573 216
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="w-full h-px bg-white/20" />
 
                 <div>
                   <p className="text-white/50 text-xs tracking-[0.2em] uppercase mb-2">Email</p>
-                  <a href="mailto:info@frayzah.com" className="text-lg font-light hover:text-white/80 transition-colors">
-                    info@frayzah.com
+                  <a href="mailto:enquiries@frayzah.com" className="text-lg font-light hover:text-white/80 transition-colors">
+                    enquiries@frayzah.com
                   </a>
                 </div>
 
                 <div className="w-full h-px bg-white/20" />
 
                 <div>
-                  <p className="text-white/50 text-xs tracking-[0.2em] uppercase mb-2">Address</p>
-                  <p className="text-lg font-light leading-relaxed">
-                    Lagos, Nigeria
-                  </p>
+                  <p className="text-white/50 text-xs tracking-[0.2em] uppercase mb-2">Locations</p>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <img src="https://flagcdn.com/w20/ng.png" alt="Nigeria" width="20" className="rounded-sm" />
+                      <span className="text-lg font-light">Nigeria</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <img src="https://flagcdn.com/w20/gb.png" alt="United Kingdom" width="20" className="rounded-sm" />
+                      <span className="text-lg font-light">United Kingdom</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -200,6 +283,62 @@ export default function Contact() {
           </motion.div>
         </div>
       </div>
+
+      {/* Confirmation Dialog */}
+      <AnimatePresence>
+        {dialog.open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-brand-dark/60 backdrop-blur-sm px-6"
+            onClick={() => setDialog({ ...dialog, open: false })}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 md:p-10 text-center"
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.1 }}
+                className={`mx-auto w-16 h-16 flex items-center justify-center rounded-full mb-6 ${
+                  dialog.success ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-500'
+                }`}
+              >
+                {dialog.success ? (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                ) : (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                  </svg>
+                )}
+              </motion.div>
+
+              <h3 className={`font-serif text-2xl md:text-3xl font-medium tracking-tight mb-3 ${dialog.success ? 'text-brand-dark' : 'text-red-600'}`}>
+                {dialog.success ? 'Message Sent' : 'Something Went Wrong'}
+              </h3>
+              <p className="text-gray-500 leading-relaxed mb-8">{dialog.message}</p>
+
+              <button
+                onClick={() => setDialog({ ...dialog, open: false })}
+                className={`inline-flex w-full justify-center items-center px-7 py-3.5 rounded-full font-medium text-white transition-colors duration-300 ${
+                  dialog.success ? 'bg-brand-burgundy hover:bg-brand-burgundy/90' : 'bg-brand-dark hover:bg-brand-dark/90'
+                }`}
+              >
+                Close
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }

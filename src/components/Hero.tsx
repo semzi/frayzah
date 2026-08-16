@@ -14,9 +14,9 @@ const container: Variants = {
 }
 
 const wordReveal: Variants = {
-  hidden: { clipPath: 'inset(100% 0 0 0)', y: 40 },
+  hidden: { clipPath: 'inset(100% 0 -20% 0)', y: 40 },
   show: {
-    clipPath: 'inset(0% 0 0 0)',
+    clipPath: 'inset(0% 0 -20% 0)',
     y: 0,
     transition: { duration: 0.8, ease: [0.33, 1, 0.68, 1] },
   },
@@ -29,7 +29,7 @@ const fadeUp: Variants = {
 
 export default function Hero() {
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden">
+    <section id="home" className="relative h-[88vh] w-full overflow-hidden">
       {/* Video Background */}
       <motion.div
         initial={{ scale: 1.1 }}
@@ -58,16 +58,16 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 h-full flex items-end pb-20 md:pb-28">
+      <div className="relative z-10 h-full flex items-center justify-start pt-28 pb-10">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="max-w-7xl mx-auto px-6 lg:px-12 w-full"
+          className="max-w-7xl mx-auto px-6 lg:px-12 w-full text-left"
         >
-          <div className="max-w-3xl">
+          <div className="max-w-5xl">
             {/* Subtitle */}
-            <motion.div variants={fadeUp} className="flex items-center gap-4 mb-8">
+            <motion.div variants={fadeUp} className="flex items-center justify-start gap-4 mb-4">
               <p className="text-white/60 text-xs tracking-[0.25em] uppercase font-sans font-medium">
                 Engineering &bull; Procurement &bull; Project Management
               </p>
@@ -77,12 +77,12 @@ export default function Hero() {
             <div className="mb-8">
               <div className="flex flex-col">
                 <motion.div variants={wordReveal}>
-                  <span className="font-serif italic text-white text-7xl lg:text-7xl font-normal leading-[0.95] tracking-tight block">
+                  <span className="font-serif text-white text-5xl sm:text-6xl md:text-7xl lg:text-[4.75rem] font-bold leading-[1.0] tracking-[-0.05em] block">
                     {titleLine1}
                   </span>
                 </motion.div>
                 <motion.div variants={wordReveal}>
-                  <span className="font-serif italic text-white text-7xl lg:text-7xl font-normal leading-[0.95] tracking-tight block">
+                  <span className="font-serif text-white text-5xl sm:text-6xl md:text-7xl lg:text-[4.75rem] font-bold leading-[1.0] tracking-[-0.05em] block">
                     {titleLine2}
                   </span>
                 </motion.div>
@@ -92,14 +92,14 @@ export default function Hero() {
             {/* Description */}
             <motion.p
               variants={fadeUp}
-              className="text-white/50 text-base md:text-lg leading-relaxed mb-10 max-w-lg font-normal"
+              className="text-white/50 text-base md:text-lg leading-relaxed mb-6 max-w-lg font-normal"
             >
               Integrated engineering, procurement, project and cost management
               consultancy powering progress across the oil and gas value chain.
             </motion.p>
 
             {/* Buttons */}
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-4 justify-start">
               <motion.a
                 href="#about"
                 whileHover={{ scale: 1.03 }}

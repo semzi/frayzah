@@ -61,8 +61,8 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   to={link.to}
-                  className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:text-brand-burgundy ${
-                    solid ? 'text-gray-700' : 'text-white/90'
+                  className={`text-sm font-medium tracking-wide transition-all duration-300 inline-block hover:scale-105 hover:-rotate-2 ${
+                    solid ? 'text-gray-700 hover:text-brand-burgundy' : 'text-white/85 hover:text-white'
                   }`}
                 >
                   {link.name}
@@ -71,8 +71,8 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:text-brand-burgundy ${
-                    solid ? 'text-gray-700' : 'text-white/90'
+                  className={`text-sm font-medium tracking-wide transition-all duration-300 inline-block hover:scale-105 hover:-rotate-2 ${
+                    solid ? 'text-gray-700 hover:text-brand-burgundy' : 'text-white/85 hover:text-white'
                   }`}
                 >
                   {link.name}
@@ -87,8 +87,8 @@ export default function Navbar() {
               onMouseLeave={() => setServicesOpen(false)}
             >
               <button
-                className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:text-brand-burgundy flex items-center gap-1.5 ${
-                  solid ? 'text-gray-700' : 'text-white/90'
+                className={`text-sm font-medium tracking-wide transition-all duration-300 inline-flex items-center gap-1.5 hover:scale-105 hover:-rotate-2 ${
+                  solid ? 'text-gray-700 hover:text-brand-burgundy' : 'text-white/85 hover:text-white'
                 }`}
               >
                 Services
@@ -128,8 +128,8 @@ export default function Navbar() {
             {/* Careers */}
             <Link
               to="/careers"
-              className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:text-brand-burgundy ${
-                solid ? 'text-gray-700' : 'text-white/90'
+              className={`text-sm font-medium tracking-wide transition-all duration-300 inline-block hover:scale-105 hover:-rotate-2 ${
+                solid ? 'text-gray-700 hover:text-brand-burgundy' : 'text-white/85 hover:text-white'
               }`}
             >
               Careers

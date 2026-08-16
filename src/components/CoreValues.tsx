@@ -5,22 +5,38 @@ export const coreValues = [
   {
     title: 'Integrity',
     description: 'The foundation of our practice. We deal with our clients and partners with utmost transparency and professionalism.',
-    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80',
+    icon: (
+      <svg className="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+      </svg>
+    ),
   },
   {
     title: 'Excellence',
     description: 'Defines how we approach every engagement. We deliver services that are precise, insightful, and actionable.',
-    image: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?w=600&q=80',
+    icon: (
+      <svg className="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+      </svg>
+    ),
   },
   {
     title: 'Professionalism',
     description: 'Shapes how we present our expertise and serve our clients. We conduct every interaction with competence and reliability.',
-    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80',
+    icon: (
+      <svg className="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" />
+      </svg>
+    ),
   },
   {
     title: 'Safety',
     description: 'Integral to how we plan, advise, and deliver. We promote environments where people, projects, and assets are protected.',
-    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80',
+    icon: (
+      <svg className="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+      </svg>
+    ),
   },
 ]
 
@@ -84,13 +100,22 @@ export default function CoreValues() {
                       {value.description}
                     </p>
                   </div>
-                  <div className="hidden md:block w-20 h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden flex-shrink-0 group-hover:ring-2 group-hover:ring-brand-burgundy/30 transition-all duration-300">
-                    <img
-                      src={value.image}
-                      alt={value.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                  </div>
+
+                  {/* Animated Icon Container */}
+                  <motion.div
+                    className="hidden md:flex w-20 h-20 lg:w-24 lg:h-24 flex-shrink-0 items-center justify-center rounded-full border-2 border-gray-200 group-hover:border-brand-burgundy group-hover:bg-brand-burgundy/5 text-gray-400 group-hover:text-brand-burgundy transition-all duration-500"
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    whileHover={{
+                      scale: 1.12,
+                      rotate: [0, -6, 6, -3, 0],
+                      transition: { duration: 0.4 },
+                    }}
+                    transition={{ duration: 0.5, delay: i * 0.1 + 0.3 }}
+                  >
+                    {value.icon}
+                  </motion.div>
                 </div>
               </motion.div>
             ))}

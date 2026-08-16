@@ -54,19 +54,19 @@ export default function Footer() {
             <h4 className="text-xs tracking-[0.2em] uppercase text-white/50 mb-6">Services</h4>
             <ul className="space-y-3">
               {[
-                'Engineering',
-                'Procurement',
-                'Construction',
-                'Project Management',
-                'Cost Estimating',
-                'Risk Analysis',
+                { name: 'Engineering', href: '/services/engineering' },
+                { name: 'Procurement', href: '/services/procurement' },
+                { name: 'Construction', href: '/services/construction' },
+                { name: 'Project Management', href: '/services/project-cost' },
+                { name: 'Cost Estimating', href: '/services/cost-estimating' },
+                { name: 'Risk Analysis', href: '/services/risk-analysis' },
               ].map((service) => (
-                <li key={service}>
+                <li key={service.name}>
                   <Link
-                    to="/#services"
+                    to={service.href}
                     className="text-sm text-white/60 hover:text-white transition-colors"
                   >
-                    {service}
+                    {service.name}
                   </Link>
                 </li>
               ))}
@@ -77,15 +77,22 @@ export default function Footer() {
           <div>
             <h4 className="text-xs tracking-[0.2em] uppercase text-white/50 mb-6">Contact</h4>
             <ul className="space-y-3 text-sm text-white/60">
-              <li>Lagos, Nigeria</li>
-              <li>
-                <a href="mailto:info@frayzah.com" className="hover:text-white transition-colors">
-                  info@frayzah.com
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 flex-shrink-0 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                <a href="mailto:enquiries@frayzah.com" className="hover:text-white transition-colors">
+                  enquiries@frayzah.com
                 </a>
               </li>
-              <li>
-                <a href="tel:+234" className="hover:text-white transition-colors">
-                  +234 (0) XXX XXX XXXX
+              <li className="flex items-center gap-2">
+                <img src="https://flagcdn.com/w20/ng.png" alt="Nigeria" width="20" className="rounded-sm flex-shrink-0" />
+                <a href="tel:+2348179070835" className="hover:text-white transition-colors">
+                  +234 817 907 0835
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <img src="https://flagcdn.com/w20/gb.png" alt="United Kingdom" width="20" className="rounded-sm flex-shrink-0" />
+                <a href="tel:+447448573216" className="hover:text-white transition-colors">
+                  +44 7448 573 216
                 </a>
               </li>
             </ul>

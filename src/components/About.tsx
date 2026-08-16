@@ -42,52 +42,52 @@ function HeroIntro() {
         </motion.p>
         <h1
           ref={ref}
-          className="font-serif text-5xl md:text-6xl lg:text-7xl font-medium leading-[0.84] mb-8 max-w-4xl"
+          className="font-serif text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.1] mb-8 max-w-4xl"
         >
           <span className={isInView ? 'opacity-100' : 'opacity-0'}>We build </span>
           <motion.span
-            initial={{ backgroundColor: 'rgba(107, 22, 48, 0)', color: '#1a1a1a', scale: 1 }}
-            animate={isInView ? { backgroundColor: '#6b1630', color: '#ffffff', scale: [1, 1.15, 1] } : {}}
-            transition={{ duration: 0.6, delay: 0.3, scale: { duration: 0.4, delay: 0.9 } }}
-            className="inline-flex items-center px-3 py-1 rounded-lg mr-[0.3em] overflow-hidden relative"
+            initial={{ color: '#1a1a1a' }}
+            animate={isInView ? { color: '#6b1630' } : {}}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="relative inline mr-[0.3em] font-bold"
           >
+            partnerships,
             <motion.span
               initial={{ scaleX: 0 }}
               animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="absolute inset-0 bg-brand-burgundy origin-left rounded-lg"
+              transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
+              className="absolute bottom-0 left-0 right-0 h-[3px] md:h-[4px] bg-brand-burgundy origin-left"
             />
-            <span className="relative z-10">partnerships,</span>
           </motion.span>
           <span className={isInView ? 'opacity-100' : 'opacity-0'}> strengthen </span>
           <motion.span
-            initial={{ backgroundColor: 'rgba(107, 22, 48, 0)', color: '#1a1a1a', scale: 1 }}
-            animate={isInView ? { backgroundColor: '#6b1630', color: '#ffffff', scale: [1, 1.15, 1] } : {}}
-            transition={{ duration: 0.6, delay: 0.5, scale: { duration: 0.4, delay: 1.1 } }}
-            className="inline-flex items-center px-3 py-1 rounded-lg mr-[0.3em] overflow-hidden relative"
+            initial={{ color: '#1a1a1a' }}
+            animate={isInView ? { color: '#6b1630' } : {}}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="relative inline mr-[0.3em] font-bold"
           >
+            capabilities,
             <motion.span
               initial={{ scaleX: 0 }}
               animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="absolute inset-0 bg-brand-burgundy origin-left rounded-lg"
+              transition={{ duration: 0.6, delay: 0.8, ease: "easeOut" }}
+              className="absolute bottom-0 left-0 right-0 h-[3px] md:h-[4px] bg-brand-burgundy origin-left"
             />
-            <span className="relative z-10">capabilities,</span>
           </motion.span>
           <span className={isInView ? 'opacity-100' : 'opacity-0'}> and help shape the future of </span>
           <motion.span
-            initial={{ backgroundColor: 'rgba(107, 22, 48, 0)', color: '#1a1a1a', scale: 1 }}
-            animate={isInView ? { backgroundColor: '#6b1630', color: '#ffffff', scale: [1, 1.15, 1] } : {}}
-            transition={{ duration: 0.6, delay: 0.7, scale: { duration: 0.4, delay: 1.3 } }}
-            className="inline-flex items-center px-3 py-1 rounded-lg overflow-hidden relative"
+            initial={{ color: '#1a1a1a' }}
+            animate={isInView ? { color: '#6b1630' } : {}}
+            transition={{ duration: 0.6, delay: 0.7 }}
+            className="relative inline font-bold"
           >
+            energy.
             <motion.span
               initial={{ scaleX: 0 }}
               animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="absolute inset-0 bg-brand-burgundy origin-left rounded-lg"
+              transition={{ duration: 0.6, delay: 1.0, ease: "easeOut" }}
+              className="absolute bottom-0 left-0 right-0 h-[3px] md:h-[4px] bg-brand-burgundy origin-left"
             />
-            <span className="relative z-10">energy.</span>
           </motion.span>
         </h1>
         <motion.p
