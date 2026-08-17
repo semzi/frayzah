@@ -6,29 +6,13 @@ const sectors = [
     name: 'Oil and Gas',
     description:
       'Integrated engineering, procurement, and project delivery across the oil and gas value chain.',
-    icon: (
-      <svg className="w-12 h-12 md:w-16 md:h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M2.25 12c5.343 0 8.25-5.858 10.5-10.5C14.997 6.142 17.907 12 23.25 12c-5.343 0-8.25 5.858-10.5 10.5C11.003 17.858 8.093 12 2.25 12z"
-        />
-      </svg>
-    ),
+    image: '/Sectors - Oil and Gas.jpg',
   },
   {
     name: 'Infrastructure',
     description:
       'Strategic planning and delivery of resilient infrastructure that powers growth and communities.',
-    icon: (
-      <svg className="w-12 h-12 md:w-16 md:h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"
-        />
-      </svg>
-    ),
+    image: '/Sectors - Infrastructure.jpg',
   },
 ]
 
@@ -69,13 +53,17 @@ export default function Sectors() {
               className="group text-center"
             >
               <motion.div
-                className="w-44 h-44 md:w-56 md:h-56 mx-auto flex items-center justify-center rounded-full bg-brand-light border border-gray-200 text-gray-400 group-hover:text-white group-hover:bg-brand-burgundy group-hover:border-brand-burgundy transition-all duration-500 cursor-pointer"
+                className="w-44 h-44 md:w-56 md:h-56 mx-auto flex items-center justify-center rounded-full bg-brand-light border border-gray-200 text-gray-400 group-hover:border-brand-burgundy transition-all duration-500 cursor-pointer overflow-hidden"
                 whileHover={{
                   scale: 1.08,
                   transition: { duration: 0.4 },
                 }}
               >
-                {sector.icon}
+                <img
+                  src={sector.image}
+                  alt={sector.name}
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
               <h3 className="mt-8 font-serif text-3xl md:text-4xl font-medium tracking-tight text-brand-dark group-hover:text-brand-burgundy transition-colors duration-300">
                 {sector.name}

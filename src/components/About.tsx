@@ -8,19 +8,19 @@ const storyBlocks = [
     label: 'Who We Are',
     heading: 'Unlock our expertise to drive success across industries.',
     body: 'We deliver integrated solutions that power progress across the oil and gas value chain. With a strong foundation in engineering and procurement, we partner with clients to ensure safe and efficient project delivery.',
-    image: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800&q=80',
+    image: '/Home Page Card - Who we are.jpg',
   },
   {
     label: 'What Drives Us',
     heading: 'Multidisciplinary expertise that extends beyond traditional boundaries.',
     body: 'Our expertise extends into project management and cost engineering consultancy. We help organizations optimize resources, manage risk, and build the technical and operational capabilities needed to thrive in a rapidly evolving energy landscape.',
-    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80',
+    image: '/Home Page Card - What drives us.jpg',
   },
   {
     label: 'How We Work',
     heading: 'Precision, insight, and reliability at every stage.',
     body: 'Driven by innovation and guided by industry best practices, our team is committed to delivering value at every stage — from concept to completion. Whether supporting large-scale infrastructure, decommissioning projects, or enhancing workforce competencies.',
-    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80',
+    image: '/Home Page Card - How we work.jpg',
   },
 ]
 
@@ -144,11 +144,11 @@ function StoryBlock({ block, index }: { block: typeof storyBlocks[0]; index: num
           {/* Learn more link - top corner */}
           <Link
             to="/about"
-            className="absolute top-6 right-6 z-10 inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase font-sans font-medium text-white bg-black/20 backdrop-blur-sm border border-white/30 rounded-full px-4 py-2 hover:bg-black/40 hover:border-white/60 transition-all duration-300"
+            className="absolute top-6 right-6 z-10 flex items-center justify-center text-[11px] tracking-[0.2em] uppercase font-sans font-medium text-white bg-black/20 backdrop-blur-sm rounded-full w-10 h-10 md:w-auto md:h-auto md:px-4 md:py-2 md:gap-2 hover:bg-black/40 transition-all duration-300"
           >
-            Learn more
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            <span className="hidden md:inline">Learn more</span>
+            <svg className="w-4 h-4 md:w-3.5 md:h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
             </svg>
           </Link>
         {/* Text column */}

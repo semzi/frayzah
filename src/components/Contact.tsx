@@ -62,18 +62,29 @@ export default function Contact() {
 
       await sendEmail({
         to: email,
-        subject: `We received your message — Frayzah Services`,
+        subject: `${firstName}, thank you for your message!`,
         content: `
-          <h2>Thank you for contacting Frayzah Services</h2>
-          <p>Dear ${firstName},</p>
-          <p>We have received your message and our team will get back to you as soon as possible.</p>
-          <p>In the meantime, you can also reach us through the following channels:</p>
-          <ul>
-            <li>Nigeria: <a href="tel:+2348179070835">+234 817 907 0835</a></li>
-            <li>United Kingdom: <a href="tel:+447448573216">+44 7448 573 216</a></li>
-            <li>Email: <a href="mailto:enquiries@frayzah.com">enquiries@frayzah.com</a></li>
-          </ul>
-          <p>Best regards,<br/>The Frayzah Services Team</p>
+          <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1a1a; max-width: 600px; margin: 0 auto; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden;">
+            <div style="background-color: #6b1630; padding: 40px 20px; text-align: center;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.5px;">We've Received Your Message</h1>
+            </div>
+            <div style="padding: 40px 30px; background-color: #ffffff;">
+              <p style="font-size: 16px; line-height: 1.6; margin-top: 0; color: #333333;">Hi ${firstName},</p>
+              <p style="font-size: 16px; line-height: 1.6; color: #555555;">Thank you for reaching out to Frayzah Services. We appreciate you taking the time to write to us. Our team is currently reviewing your inquiry and will respond as quickly as possible.</p>
+              <p style="font-size: 16px; line-height: 1.6; color: #555555;">If your request is urgent, please feel free to reach out to us directly through the channels below:</p>
+              
+              <div style="background-color: #f9f9f9; border-left: 4px solid #6b1630; padding: 20px; margin: 30px 0; border-radius: 0 8px 8px 0;">
+                <p style="margin: 0 0 10px 0; font-size: 15px; color: #333333;"><strong>Nigeria:</strong> <a href="tel:+2348179070835" style="color: #6b1630; text-decoration: none; font-weight: 500;">+234 817 907 0835</a></p>
+                <p style="margin: 0 0 10px 0; font-size: 15px; color: #333333;"><strong>United Kingdom:</strong> <a href="tel:+447448573216" style="color: #6b1630; text-decoration: none; font-weight: 500;">+44 7448 573 216</a></p>
+                <p style="margin: 0; font-size: 15px; color: #333333;"><strong>Email:</strong> <a href="mailto:enquiries@frayzah.com" style="color: #6b1630; text-decoration: none; font-weight: 500;">enquiries@frayzah.com</a></p>
+              </div>
+              
+              <p style="font-size: 16px; line-height: 1.6; margin-bottom: 0; color: #333333;">Best regards,<br/><strong style="color: #1a1a1a;">The Frayzah Services Team</strong></p>
+            </div>
+            <div style="background-color: #f1f1f1; padding: 24px 20px; text-align: center; border-top: 1px solid #eaeaea;">
+              <p style="font-size: 12px; color: #888888; margin: 0;">&copy; ${new Date().getFullYear()} Frayzah Services Limited. All rights reserved.</p>
+            </div>
+          </div>
         `,
       })
 

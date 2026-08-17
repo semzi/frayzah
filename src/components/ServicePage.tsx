@@ -68,9 +68,19 @@ export default function ServicePage() {
   return (
     <div className="min-h-screen bg-brand-light">
       {/* Hero */}
-      <section className="relative bg-gradient-to-b from-brand-dark to-brand-burgundy pt-16 pb-24 md:pt-24 md:pb-36 overflow-hidden">
+      <section className="relative pt-24 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-black z-0">
+        {/* Spiral Wave Animated Background */}
+        <motion.div
+          className="absolute -inset-[100%] -z-10 opacity-70"
+          style={{
+            background: 'conic-gradient(from 0deg, black, #6b1630, black, #6b1630, black)',
+            filter: 'blur(100px)'
+          }}
+          animate={{ rotate: [0, 360] }}
+          transition={{ duration: 12, ease: "linear", repeat: Infinity }}
+        />
         {/* Decorative background glow */}
-        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[60rem] h-[60rem] rounded-full bg-white/5 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[60rem] h-[60rem] rounded-full bg-white/5 blur-3xl -z-10" />
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
           <Link

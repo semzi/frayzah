@@ -139,7 +139,7 @@ export default function Navbar() {
             <Link
               to="/contact"
               className={`inline-flex items-center gap-2 pl-5 pr-2 py-2 text-sm font-medium tracking-tight rounded-full transition-colors duration-300 ${
-                scrolled
+                solid
                   ? 'bg-brand-burgundy text-white hover:bg-brand-burgundy/90'
                   : 'bg-white text-brand-dark hover:bg-gray-100'
               }`}
