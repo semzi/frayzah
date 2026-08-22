@@ -69,7 +69,7 @@ export default function Hero() {
             {/* Subtitle */}
             <motion.div variants={fadeUp} className="flex items-center justify-start gap-4 mb-4">
               <p className="text-white/60 text-xs tracking-[0.25em] uppercase font-sans font-medium">
-                Engineering &bull; Procurement &bull; Project Management
+                Engineering &bull; Procurement &bull; Project & Cost Management
               </p>
             </motion.div>
 

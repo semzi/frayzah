@@ -57,9 +57,6 @@ export default function Footer() {
                 { name: 'Engineering', href: '/services/engineering' },
                 { name: 'Procurement', href: '/services/procurement' },
                 { name: 'Construction', href: '/services/construction' },
-                { name: 'Project Management', href: '/services/project-cost' },
-                { name: 'Cost Estimating', href: '/services/cost-estimating' },
-                { name: 'Risk Analysis', href: '/services/risk-analysis' },
               ].map((service) => (
                 <li key={service.name}>
                   <Link
@@ -70,6 +67,43 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li className="pt-2">
+                <Link
+                  to="/services/project-cost"
+                  className="text-sm text-white/60 hover:text-white transition-colors font-medium"
+                >
+                  Project & Cost Management
+                </Link>
+                <ul className="ml-4 mt-2 space-y-2">
+                  <li>
+                    <Link to="/services/project-management" className="text-xs text-white/40 hover:text-white/70 transition-colors">
+                      Project Management
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/services/cost-management" className="text-xs text-white/40 hover:text-white/70 transition-colors">
+                      Cost Management
+                    </Link>
+                    <ul className="ml-4 mt-1.5 space-y-1.5">
+                      <li>
+                        <Link to="/services/cost-estimating" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+                          Cost Estimating
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/services/project-controls" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+                          Project Controls
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/services/risk-analysis" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+                          Quantitative Risk Analysis
+                        </Link>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
             </ul>
           </div>
 

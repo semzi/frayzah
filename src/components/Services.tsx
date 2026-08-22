@@ -1,15 +1,33 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef, useEffect, useState, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { services } from '../data/services'
 
-const services = [
-  { id: 'engineering', title: 'Engineering' },
-  { id: 'procurement', title: 'Procurement' },
-  { id: 'construction', title: 'Construction' },
-  { id: 'project-cost', title: 'Project & Cost Management' },
-  { id: 'cost-estimating', title: 'Cost Estimating' },
-  { id: 'risk-analysis', title: 'Quantitative Risk Analysis' },
-]
+type ServiceEntry = {
+  id: string
+  title: string
+  indent: number
+}
+
+function buildFlatList(): ServiceEntry[] {
+  const result: ServiceEntry[] = []
+  for (const s of services) {
+    result.push({ id: s.id, title: s.title, indent: 0 })
+    if (s.children) {
+      for (const child of s.children) {
+        result.push({ id: child.id, title: child.title, indent: 1 })
+        if (child.children) {
+          for (const grandchild of child.children) {
+            result.push({ id: grandchild.id, title: grandchild.title, indent: 2 })
+          }
+        }
+      }
+    }
+  }
+  return result
+}
+
+const flatServices = buildFlatList()
 
 function ServiceTrigger({
   service,
@@ -17,7 +35,7 @@ function ServiceTrigger({
   isActive,
   onVisible,
 }: {
-  service: typeof services[0]
+  service: ServiceEntry
   index: number
   isActive: boolean
   onVisible: (index: number) => void
@@ -34,30 +52,38 @@ function ServiceTrigger({
     }
   }, [isInView, index, onVisible])
 
+  const paddingLeft = service.indent === 0 ? 'pl-0' : service.indent === 1 ? 'pl-8' : 'pl-16'
+
   return (
     <div
       ref={ref}
       data-service-trigger
       onClick={() => navigate(`/services/${service.id}`)}
-      className="py-12 lg:py-16 border-t border-gray-200 first:border-t-0 cursor-pointer group"
+      className={`py-10 lg:py-14 border-t border-gray-200 first:border-t-0 cursor-pointer group ${paddingLeft}`}
     >
       <div className="flex items-baseline gap-5 md:gap-8">
-        <span
-          className={`font-sans text-xs md:text-sm tracking-[0.25em] transition-colors duration-300 ${
-            isActive ? 'text-brand-burgundy' : 'text-gray-300'
-          }`}
-        >
-          0{index + 1}
-        </span>
+        {service.indent === 0 && (
+          <span
+            className={`font-sans text-xs md:text-sm tracking-[0.25em] transition-colors duration-300 ${
+              isActive ? 'text-brand-burgundy' : 'text-gray-300'
+            }`}
+          >
+            0{index + 1}
+          </span>
+        )}
         <motion.h3
           animate={{
             opacity: isActive ? 1 : 0.3,
             x: isActive ? 12 : 0,
           }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          className={`font-serif text-3xl md:text-5xl font-medium tracking-tight leading-tight transition-colors duration-300 ${
-            isActive ? 'text-brand-burgundy' : 'text-gray-400 group-hover:text-gray-600'
-          }`}
+          className={`font-serif tracking-tight leading-tight transition-colors duration-300 ${
+            service.indent === 0
+              ? 'text-3xl md:text-5xl font-medium'
+              : service.indent === 1
+              ? 'text-2xl md:text-3xl font-medium'
+              : 'text-xl md:text-2xl font-normal'
+          } ${isActive ? 'text-brand-burgundy' : 'text-gray-400 group-hover:text-gray-600'}`}
         >
           {service.title}
         </motion.h3>
@@ -90,7 +116,7 @@ export default function Services() {
         {/* Scroll-triggered split container */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 relative items-start">
 
-          {/* Left: Sticky "Our Services" block — stays while the list scrolls */}
+          {/* Left: Sticky "Our Services" block */}
           <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
             <p className="text-brand-burgundy text-sm tracking-[0.3em] uppercase mb-4 font-sans font-medium">
               What We Do
@@ -103,7 +129,7 @@ export default function Services() {
             </p>
 
             <Link
-              to={`/services/${services[active].id}`}
+              to={`/services/${flatServices[active].id}`}
               className="inline-flex items-center gap-3.5 px-7 py-3.5 bg-brand-burgundy text-white rounded-full font-medium shadow-lg hover:shadow-xl hover:bg-brand-burgundy/95 transition-all duration-300 hover:translate-x-1.5"
             >
               Explore this service
@@ -113,9 +139,9 @@ export default function Services() {
             </Link>
           </div>
 
-          {/* Right: Scrolling list of service names (Click to visit, scroll triggers the active highlight) */}
+          {/* Right: Scrolling list of service names */}
           <div className="lg:col-span-7 flex flex-col">
-            {services.map((service, i) => (
+            {flatServices.map((service, i) => (
               <ServiceTrigger
                 key={service.id}
                 service={service}

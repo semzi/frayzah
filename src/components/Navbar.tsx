@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
+import { services } from '../data/services'
 
 type NavLink = { name: string; href: string } | { name: string; to: string }
 
@@ -9,19 +10,11 @@ const navLinks: NavLink[] = [
   { name: 'About', to: '/about' },
 ]
 
-const serviceLinks = [
-  { name: 'Engineering', href: '/services/engineering' },
-  { name: 'Procurement', href: '/services/procurement' },
-  { name: 'Construction', href: '/services/construction' },
-  { name: 'Project & Cost Management', href: '/services/project-cost' },
-  { name: 'Cost Estimating', href: '/services/cost-estimating' },
-  { name: 'Quantitative Risk Analysis', href: '/services/risk-analysis' },
-]
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const location = useLocation()
   const isHome = location.pathname === '/'
   const solid = isHome ? scrolled : true
@@ -31,6 +24,11 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  useEffect(() => {
+    setMobileOpen(false)
+    setMobileServicesOpen(false)
+  }, [location])
 
   return (
     <motion.nav
@@ -102,23 +100,47 @@ export default function Navbar() {
                 </svg>
               </button>
 
-                  <AnimatePresence>
+              <AnimatePresence>
                 {servicesOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-full right-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-gray-100 py-2 overflow-hidden"
+                    className="absolute top-full right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-100 py-1 overflow-hidden"
                   >
-                    {serviceLinks.map((service) => (
-                      <Link
-                        key={service.name}
-                        to={service.href}
-                        className="block px-5 py-3 text-sm text-gray-600 hover:text-brand-burgundy hover:bg-brand-burgundy/5 transition-colors duration-200"
-                      >
-                        {service.name}
-                      </Link>
+                    {services.map((service, idx) => (
+                      <div key={service.id}>
+                        {idx > 0 && <div className="mx-5 border-t border-gray-200" />}
+                        <Link
+                          to={`/services/${service.id}`}
+                          className="block px-5 py-3 text-sm text-gray-700 font-medium hover:text-brand-burgundy hover:bg-brand-burgundy/5 transition-colors duration-200"
+                        >
+                          {service.title}
+                        </Link>
+                        {service.children?.map((child) => (
+                          <div key={child.id}>
+                            <div className="ml-7 border-l-[3px] border-brand-burgundy/30">
+                              <Link
+                                to={`/services/${child.id}`}
+                                className="block px-4 py-2.5 text-[13px] text-gray-600 hover:text-brand-burgundy hover:bg-brand-burgundy/5 transition-colors duration-200"
+                              >
+                                {child.title}
+                              </Link>
+                            </div>
+                            {child.children?.map((grandchild) => (
+                              <div key={grandchild.id} className="ml-11 border-l-[2px] border-gray-300">
+                                <Link
+                                  to={`/services/${grandchild.id}`}
+                                  className="block px-4 py-2 text-xs text-gray-500 hover:text-brand-burgundy hover:bg-brand-burgundy/5 transition-colors duration-200"
+                                >
+                                  {grandchild.title}
+                                </Link>
+                              </div>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
                     ))}
                   </motion.div>
                 )}
@@ -216,12 +238,12 @@ export default function Navbar() {
               {/* Mobile Services */}
               <div>
                 <button
-                  onClick={() => setServicesOpen(!servicesOpen)}
+                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
                   className="flex items-center gap-1.5 text-gray-700 font-medium hover:text-brand-burgundy transition-colors"
                 >
                   Services
                   <svg
-                    className={`w-3.5 h-3.5 transition-transform duration-300 ${servicesOpen ? 'rotate-180' : ''}`}
+                    className={`w-3.5 h-3.5 transition-transform duration-300 ${mobileServicesOpen ? 'rotate-180' : ''}`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -230,23 +252,49 @@ export default function Navbar() {
                   </svg>
                 </button>
                 <AnimatePresence>
-                  {servicesOpen && (
+                  {mobileServicesOpen && (
                     <motion.div
                       initial={{ height: 0 }}
                       animate={{ height: 'auto' }}
                       exit={{ height: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="overflow-hidden ml-4 mt-2 space-y-2"
+                      className="overflow-hidden ml-4 mt-2 space-y-0"
                     >
-                      {serviceLinks.map((service) => (
-                        <Link
-                          key={service.name}
-                          to={service.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="block text-sm text-gray-500 hover:text-brand-burgundy transition-colors"
-                        >
-                          {service.name}
-                        </Link>
+                      {services.map((service, idx) => (
+                        <div key={service.id}>
+                          {idx > 0 && <div className="border-t border-gray-200 my-1" />}
+                          <Link
+                            to={`/services/${service.id}`}
+                            onClick={() => setMobileOpen(false)}
+                            className="block py-2.5 text-sm text-gray-700 font-medium hover:text-brand-burgundy transition-colors"
+                          >
+                            {service.title}
+                          </Link>
+                          {service.children?.map((child) => (
+                            <div key={child.id}>
+                              <div className="ml-3 border-l-[3px] border-brand-burgundy/30">
+                                <Link
+                                  to={`/services/${child.id}`}
+                                  onClick={() => setMobileOpen(false)}
+                                  className="block pl-4 py-1.5 text-[13px] text-gray-600 hover:text-brand-burgundy transition-colors"
+                                >
+                                  {child.title}
+                                </Link>
+                              </div>
+                              {child.children?.map((grandchild) => (
+                                <div key={grandchild.id} className="ml-7 border-l-[2px] border-gray-300">
+                                  <Link
+                                    to={`/services/${grandchild.id}`}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="block pl-4 py-1 text-xs text-gray-500 hover:text-brand-burgundy transition-colors"
+                                  >
+                                    {grandchild.title}
+                                  </Link>
+                                </div>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
                       ))}
                     </motion.div>
                   )}
