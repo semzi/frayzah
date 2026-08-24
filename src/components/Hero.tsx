@@ -1,7 +1,7 @@
 import { motion, type Variants } from 'framer-motion'
 
-const titleLine1 = 'Engineering'
-const titleLine2 = 'the Future of Energy'
+const titleLine1 = 'Expertise that Drives'
+const titleLine2 = 'Project Success'
 
 const container: Variants = {
   hidden: {},

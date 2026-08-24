@@ -9,6 +9,7 @@ const subjectLabels: Record<string, string> = {
   procurement: 'Procurement Services',
   construction: 'Construction Management',
   project: 'Project & Cost Management',
+  capacity: 'Human Capacity Development',
   careers: 'Careers',
 }
 
@@ -185,6 +186,7 @@ export default function Contact() {
                     { value: 'procurement', label: 'Procurement Services' },
                     { value: 'construction', label: 'Construction Management' },
                     { value: 'project', label: 'Project & Cost Management' },
+                    { value: 'capacity', label: 'Human Capacity Development' },
                     { value: 'careers', label: 'Careers' },
                   ]}
                   value={formData.subject}

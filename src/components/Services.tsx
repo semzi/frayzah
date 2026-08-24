@@ -7,12 +7,15 @@ type ServiceEntry = {
   id: string
   title: string
   indent: number
+  num?: string
 }
 
 function buildFlatList(): ServiceEntry[] {
   const result: ServiceEntry[] = []
+  let mainCount = 0
   for (const s of services) {
-    result.push({ id: s.id, title: s.title, indent: 0 })
+    mainCount += 1
+    result.push({ id: s.id, title: s.title, indent: 0, num: String(mainCount).padStart(2, '0') })
     if (s.children) {
       for (const child of s.children) {
         result.push({ id: child.id, title: child.title, indent: 1 })
@@ -68,7 +71,7 @@ function ServiceTrigger({
               isActive ? 'text-brand-burgundy' : 'text-gray-300'
             }`}
           >
-            0{index + 1}
+            {service.num}
           </span>
         )}
         <motion.h3

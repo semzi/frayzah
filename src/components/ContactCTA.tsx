@@ -16,7 +16,7 @@ export default function ContactCTA() {
             Ready to power your next project?
           </h2>
           <p className="text-white/70 text-lg leading-relaxed max-w-2xl mb-10">
-            Let&rsquo;s discuss how our engineering, procurement, and cost management expertise can support safe and efficient delivery.
+            Let&rsquo;s discuss how our engineering, procurement, human capacity development, project and cost management expertise can support safe and efficient delivery.
           </p>
           <Link
             to="/contact"

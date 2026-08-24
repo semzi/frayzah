@@ -158,6 +158,50 @@ export const services: Service[] = [
       },
     ],
   },
+  {
+    id: 'human-capacity-development',
+    title: 'Human Capacity Development',
+    tagline: 'Developing capable, confident and highly skilled people',
+    overview:
+      "At Frayzah Services Limited, we believe that sustainable business and project success starts with developing capable, confident and highly skilled people. Our Human Capacity Development services are designed to equip individuals and organizations with the knowledge, practical skills and professional mindset required to perform effectively in today's demanding project environment. We provide tailored training and mentoring programs designed around the specific needs of our clients. Our approach combines technical knowledge with practical application, enabling participants to translate learning directly into their day-to-day roles and responsibilities. Our goal is simple: to develop people who can confidently apply their knowledge, make better decisions and deliver greater value to their organizations.",
+    items: [],
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80',
+    children: [
+      {
+        id: 'training-services',
+        title: 'Training Services',
+        tagline: 'Tailored training across professional and technical disciplines',
+        overview:
+          'Our training programs cover a range of professional and technical disciplines. We can deliver bespoke in-house training, classroom-based programs, workshops and practical learning sessions, incorporating real-world case studies, scenarios and exercises to maximize participant engagement and knowledge retention.',
+        items: [
+          'Project & Risk Management',
+          'Cost Engineering & Project Controls',
+          'Cost Estimating',
+          'Contract & Commercial Management',
+          'Leadership & Professional Development',
+          'Tendering & Bid Management',
+        ],
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80',
+      },
+      {
+        id: 'mentoring-professional-development',
+        title: 'Mentoring & Professional Development',
+        tagline: 'Structured guidance to grow careers and professional capability',
+        overview:
+          'Our mentoring services provide professionals with structured guidance, knowledge sharing and practical support to help them develop their careers and achieve their professional goals. Through one-to-one or group mentoring, we support individuals in the areas below.',
+        items: [
+          'Career planning and professional development',
+          'Developing technical and commercial competencies',
+          'Transitioning into project management and project controls roles',
+          'Building confidence in professional decision-making',
+          'Preparing for professional certifications and examinations',
+          'Applying industry best practices in the workplace',
+          'Developing leadership and stakeholder management skills',
+        ],
+        image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1200&q=80',
+      },
+    ],
+  },
 ]
 
 export function getService(id: string | undefined): Service | undefined {
