@@ -34,7 +34,7 @@ export default function MissionVision() {
               To be the trusted partner of choice
             </h3>
             <p className="text-white/70 leading-relaxed">
-              For engineering, procurement, project and cost management consultancy, shaping the
+              For engineering and cost management consultancy, shaping the
               future of energy through innovation, precision, and reliability.
             </p>
           </motion.div>

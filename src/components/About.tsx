@@ -7,7 +7,7 @@ const storyBlocks = [
   {
     label: 'Who We Are',
     heading: 'Unlock our expertise to drive success across industries.',
-    body: 'We deliver integrated solutions that power progress across the oil and gas value chain. With a strong foundation in engineering and procurement, we partner with clients to ensure safe and efficient project delivery.',
+    body: 'We deliver integrated solutions that power progress across the oil and gas value chain. With a strong foundation in engineering, we partner with clients to ensure safe and efficient project delivery.',
     image: '/Home Page Card - Who we are.jpg',
   },
   {
